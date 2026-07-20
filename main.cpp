@@ -1,30 +1,29 @@
 #include <iostream>
-#include "Exhibit.h"
+#include "LibraryCard.h"
 
 using namespace std;
 
+void printlibrarycarddetails(const LibraryCard& card);
+
 int main(){
-    const int EXHIBIT_COUNT = 3;
-    Exhibit * exhibitPtrs[EXHIBIT_COUNT];
 
-    exhibitPtrs[0] = new Exhibit("T-Rex Skeleton",101,350.5);
-    exhibitPtrs[1] = new Exhibit("Anciept Egypt",204,480.25);
-    exhibitPtrs[2] = new Exhibit("Space Exploration",309,290.75);
+    LibraryCard alicecard("Alice Johnson");
+    LibraryCard bobcard("Bob Smith");
+    alicecard.checkoutbook();
+    bobcard.checkoutbook();
 
-    for(int i = 0; i < EXHIBIT_COUNT; i++){
-        cout << "Exhibit: " << exhibitPtrs[i] -> getName() << endl;
-        cout << "\tRoom: " << exhibitPtrs[i] -> getRoomNumber() << endl;
-        cout << "\tDisplaySize(sq. ft.): " << exhibitPtrs[i] -> getdisplaySize() << endl;
-        cout << endl;
-        
-        
-    }
+    printlibrarycarddetails(alicecard);
+    printlibrarycarddetails(bobcard);
 
-    for(int i = 0; i < EXHIBIT_COUNT; i++){
-        delete exhibitPtrs[i];
-        exhibitPtrs[i] = nullptr;
-    }
+    cout << "Alice returns a book.... " << endl;
+    alicecard.returnbook();
+    printlibrarycarddetails(alicecard);
+
 
 
     return 0;
+}
+
+void printlibrarycarddetails(const LibraryCard& card){
+    cout << card.getCardHoldername() << " has " << card.getbookscheckedout() << " books checked out." << endl;
 }
